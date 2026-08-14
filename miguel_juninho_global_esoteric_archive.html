@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MIGUEL // JUNINHO — THE GLOBAL ESOTERIC ARCHIVE</title>
+<meta name="description" content="Arquivo digital fictício: uma narrativa esotérica cybercore sobre Miguel e Juninho." />
+<style>
+:root{
+  --bg:#030304;
+  --panel:#09080d;
+  --panel2:#0d0b12;
+  --purple:#9a42ff;
+  --purple2:#d46cff;
+  --red:#ff174c;
+  --red2:#ff4d68;
+  --white:#eee8e3;
+  --muted:#8e8994;
+  --line:rgba(255,255,255,.09);
+  --shadow:0 0 35px rgba(154,66,255,.15), inset 0 0 30px rgba(255,23,76,.03);
+  --mono:"Courier New", ui-monospace, monospace;
+  --display:Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  --serif:Georgia, "Times New Roman", serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--white);
+  background:
+    radial-gradient(circle at 18% 18%, rgba(154,66,255,.12), transparent 25%),
+    radial-gradient(circle at 82% 40%, rgba(255,23,76,.10), transparent 25%),
+    linear-gradient(rgba(255,255,255,.015) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.015) 1px,transparent 1px),
+    var(--bg);
+  background-size:auto,auto,44px 44px,44px 44px,auto;
+  font-family:var(--mono);
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed; inset:0; pointer-events:none; z-index:50;
+  background:repeating-linear-gradient(to bottom, transparent 0 3px, rgba(255,255,255,.018) 4px);
+  mix-blend-mode:screen;
+  opacity:.55;
+}
+body::after{
+  content:""; position:fixed; inset:-10%; pointer-events:none; z-index:49;
+  background:radial-gradient(circle, transparent 40%, rgba(0,0,0,.55) 100%);
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+::selection{background:var(--red);color:#fff}
+
+.topbar{
+  position:fixed; top:0; left:0; right:0; z-index:40;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:18px; padding:12px 18px;
+  background:rgba(3,3,4,.82); backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.brand{font-size:11px;letter-spacing:.22em;color:#cfc8cf}
+.status{display:flex;gap:18px;font-size:10px;letter-spacing:.13em;color:#9e98a4}
+.status span::before{content:"●";margin-right:6px;color:var(--red)}
+.nav{
+  position:fixed; top:54px; left:16px; right:16px; z-index:39;
+  display:flex; justify-content:center; flex-wrap:wrap; gap:7px;
+  pointer-events:none;
+}
+.nav a{
+  pointer-events:auto;
+  font-size:9px; letter-spacing:.18em;
+  border:1px solid rgba(154,66,255,.22);
+  background:rgba(5,4,8,.72); padding:8px 10px;
+  color:#aaa5b0; text-transform:uppercase;
+  transition:.2s ease;
+}
+.nav a:hover{color:#fff;border-color:var(--purple);box-shadow:0 0 18px rgba(154,66,255,.2)}
+
+.side-runes{position:fixed;inset:0;pointer-events:none;z-index:5}
+.rune{
+  position:absolute;font-family:var(--serif);font-size:20px;letter-spacing:.12em;
+  color:rgba(212,108,255,.58); text-shadow:0 0 13px rgba(154,66,255,.9);
+  animation:pulse 4s ease-in-out infinite;
+}
+.rune.red{color:rgba(255,23,76,.62);text-shadow:0 0 14px rgba(255,23,76,.95)}
+.rune:nth-child(1){left:2.5%;top:18%}.rune:nth-child(2){right:2.5%;top:26%;animation-delay:1s}
+.rune:nth-child(3){left:5%;top:58%;animation-delay:2s}.rune:nth-child(4){right:4%;top:64%;animation-delay:1.5s}
+.rune:nth-child(5){left:7%;top:83%;animation-delay:.5s}.rune:nth-child(6){right:7%;top:82%;animation-delay:2.5s}
+@keyframes pulse{50%{opacity:.28;transform:scale(.92) rotate(4deg)}}
+
+section{position:relative;min-height:100vh;padding:130px 7vw 90px}
+.hero{
+  min-height:100vh; display:grid; place-items:center; overflow:hidden;
+  padding-top:150px;
+}
+.hero::before{
+  content:"";position:absolute;inset:12% 17%;
+  border:1px solid rgba(154,66,255,.24); border-radius:50%;
+  box-shadow:0 0 80px rgba(154,66,255,.08), inset 0 0 80px rgba(255,23,76,.05);
+}
+.hero::after{
+  content:"";position:absolute;width:58vw;height:58vw;max-width:780px;max-height:780px;
+  border:1px dashed rgba(255,23,76,.24);border-radius:50%;
+  transform:rotate(18deg);
+}
+.hero-inner{position:relative;z-index:10;text-align:center;max-width:1200px}
+.kicker{font-size:10px;letter-spacing:.34em;color:#a6a0aa;margin-bottom:22px}
+.hero h1{
+  margin:0; font-family:var(--display);font-size:clamp(60px,12vw,170px);
+  letter-spacing:-.04em; line-height:.82; text-transform:uppercase;
+  text-shadow:3px 0 0 rgba(255,23,76,.38),-3px 0 0 rgba(154,66,255,.35),0 0 36px rgba(154,66,255,.22);
+}
+.hero h1 .slash{color:var(--red);font-size:.45em;vertical-align:middle}
+.hero-title{margin:30px 0 16px;font-family:var(--serif);font-weight:700;font-size:clamp(22px,4vw,48px);letter-spacing:.08em}
+.hero-copy{max-width:720px;margin:0 auto;color:#aaa5ae;line-height:1.8;font-size:13px}
+.disclaimer{
+  display:inline-flex; gap:8px; margin-top:28px; padding:8px 12px;
+  border:1px solid rgba(255,23,76,.3);color:#d0c8ce;background:rgba(255,23,76,.05);
+  font-size:9px;letter-spacing:.12em;text-transform:uppercase
+}
+.glitch{position:relative;display:inline-block}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;left:0;top:0;opacity:.7}
+.glitch::before{transform:translate(2px,-1px);color:var(--red);clip-path:inset(30% 0 55% 0)}
+.glitch::after{transform:translate(-2px,1px);color:var(--purple2);clip-path:inset(68% 0 8% 0)}
+.scroll{margin-top:55px;font-size:9px;letter-spacing:.3em;color:#66616b}
+
+.section-head{max-width:950px;margin-bottom:45px}
+.eyebrow{font-size:9px;letter-spacing:.28em;color:var(--red);margin-bottom:14px}
+h2{margin:0;font-family:var(--display);font-size:clamp(40px,7vw,90px);line-height:.9;letter-spacing:.01em}
+.lede{color:#a9a2ac;line-height:1.8;max-width:760px;font-size:13px;margin-top:20px}
+
+.intro-grid,.archive-grid,.terminal-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
+.card{
+  background:linear-gradient(180deg,rgba(14,12,19,.86),rgba(6,6,9,.86));
+  border:1px solid var(--line); box-shadow:var(--shadow);
+  padding:26px; position:relative; overflow:hidden;
+}
+.card::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(120deg,transparent 0 55%,rgba(154,66,255,.04) 60%,transparent 75%);
+}
+.card h3{margin:0 0 14px;font-size:13px;letter-spacing:.16em}
+.card p{margin:0;color:#a49ea8;line-height:1.75;font-size:12px}
+.profile-name{font-family:var(--display);font-size:58px;line-height:.85}
+.profile-tag{font-size:9px;letter-spacing:.2em;color:#6e6872;margin-top:12px}
+.quote{font-family:var(--serif);font-size:26px;line-height:1.35;color:#dfd6dc}
+
+.timeline{position:relative;max-width:1000px}
+.timeline::before{content:"";position:absolute;left:19px;top:0;bottom:0;width:1px;background:linear-gradient(var(--purple),var(--red),transparent)}
+.event{position:relative;padding-left:60px;margin-bottom:32px}
+.event::before{
+  content:"";position:absolute;left:13px;top:5px;width:13px;height:13px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--purple);box-shadow:0 0 14px rgba(154,66,255,.9)
+}
+.event .date{color:var(--red);font-size:9px;letter-spacing:.2em}
+.event h3{margin:6px 0 8px;font-size:17px;letter-spacing:.07em}
+.event p{margin:0;color:#96909a;font-size:12px;line-height:1.7}
+
+.network-wrap{
+  border:1px solid var(--line); background:
+  radial-gradient(circle at 50% 50%, rgba(154,66,255,.16), transparent 32%),
+  radial-gradient(circle at 65% 40%, rgba(255,23,76,.12), transparent 35%), #050507;
+  min-height:600px; position:relative; overflow:hidden; box-shadow:var(--shadow)
+}
+.network-grid{position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:48px 48px;opacity:.35}
+svg{width:100%;height:100%;position:absolute;inset:0}
+.node{
+  position:absolute; width:120px; text-align:center; transform:translate(-50%,-50%);
+  padding:10px 8px; border:1px solid rgba(154,66,255,.34); background:rgba(4,4,7,.9);
+  box-shadow:0 0 24px rgba(154,66,255,.12); cursor:pointer; transition:.25s
+}
+.node:hover{border-color:var(--red);box-shadow:0 0 28px rgba(255,23,76,.2);transform:translate(-50%,-50%) scale(1.05)}
+.node b{display:block;font-size:10px;letter-spacing:.12em}
+.node span{display:block;font-size:8px;color:#77717c;margin-top:5px}
+.node.active{border-color:var(--red);box-shadow:0 0 28px rgba(255,23,76,.25)}
+.n1{left:18%;top:64%}.n2{left:37%;top:38%}.n3{left:53%;top:58%}.n4{left:68%;top:32%}.n5{left:84%;top:60%}
+.network-caption{position:absolute;left:20px;bottom:20px;font-size:9px;letter-spacing:.18em;color:#7a7480}
+
+.runic{
+  min-height:500px;display:grid;grid-template-columns:.85fr 1.15fr;gap:22px;
+}
+.ring{
+  min-height:500px;display:grid;place-items:center;border:1px solid var(--line);
+  background:radial-gradient(circle,rgba(154,66,255,.15),transparent 36%),#050507;
+  position:relative;overflow:hidden
+}
+.ring-core{
+  width:290px;height:290px;border-radius:50%;border:1px solid rgba(154,66,255,.52);
+  box-shadow:0 0 55px rgba(154,66,255,.16),inset 0 0 55px rgba(255,23,76,.06);
+  position:relative;display:grid;place-items:center;animation:rotate 24s linear infinite
+}
+.ring-core::before,.ring-core::after{
+  content:"";position:absolute;border-radius:50%;inset:25px;border:1px dashed rgba(255,23,76,.45)
+}
+.ring-core::after{inset:64px;border:1px solid rgba(238,232,227,.15)}
+.ring-symbols{position:absolute;inset:0;font-family:var(--serif);font-size:19px}
+.ring-symbols span{position:absolute}
+.s1{top:4%;left:47%}.s2{right:5%;top:46%}.s3{bottom:6%;left:47%}.s4{left:4%;top:46%}
+.s5{top:17%;left:18%}.s6{top:17%;right:18%}.s7{bottom:17%;left:18%}.s8{bottom:17%;right:18%}
+.core-text{text-align:center;animation:counter 24s linear infinite}
+.core-text b{display:block;font-family:var(--display);font-size:28px}.core-text small{font-size:8px;letter-spacing:.24em;color:#7f7884}
+@keyframes rotate{to{transform:rotate(360deg)}} @keyframes counter{to{transform:rotate(-360deg)}}
+.code-list{display:grid;gap:10px}
+.code-item{border:1px solid var(--line);padding:18px;background:rgba(255,255,255,.015)}
+.code-item b{font-size:11px;letter-spacing:.13em}.code-item p{margin:8px 0 0;color:#8d8791;line-height:1.65;font-size:11px}
+
+.archive-grid{grid-template-columns:repeat(2,1fr)}
+.file{
+  border:1px solid var(--line); padding:18px; background:rgba(8,7,11,.75); cursor:pointer;transition:.2s
+}
+.file:hover{transform:translateY(-3px);border-color:rgba(154,66,255,.42);box-shadow:0 0 25px rgba(154,66,255,.12)}
+.file-top{display:flex;justify-content:space-between;gap:12px;font-size:9px;color:#77707b}
+.file h3{margin:14px 0 8px;font-size:15px}.file p{font-size:11px;line-height:1.6;color:#8d8790;margin:0}
+.file .bar{margin-top:16px;height:3px;background:#1b1820;overflow:hidden}.file .bar span{display:block;width:72%;height:100%;background:linear-gradient(90deg,var(--purple),var(--red))}
+.file.locked{opacity:.62}.file.locked .bar span{width:28%}
+
+.terminal{
+  background:#030304;border:1px solid rgba(154,66,255,.28);box-shadow:0 0 45px rgba(154,66,255,.08);
+  overflow:hidden
+}
+.term-head{display:flex;justify-content:space-between;align-items:center;padding:11px 13px;border-bottom:1px solid var(--line);font-size:9px}
+.lights{display:flex;gap:5px}.lights i{width:7px;height:7px;border-radius:50%;display:block;background:#444}.lights i:nth-child(2){background:#8f6886}.lights i:nth-child(3){background:#c34c61}
+.term-screen{min-height:390px;padding:18px;overflow:auto;font-size:11px;line-height:1.7;color:#b7b0ba}
+.prompt{color:var(--red)}.term-ok{color:#c56dff}.term-dim{color:#68626c}
+.term-input{display:flex;gap:8px;border-top:1px solid var(--line);padding:12px}
+.term-input span{color:var(--red)}.term-input input{flex:1;background:none;border:0;outline:none;color:#efe9ee;font-family:var(--mono);font-size:11px}
+
+.final{
+  min-height:80vh;display:grid;place-items:center;text-align:center;background:#020203;
+}
+.final h2{font-size:clamp(48px,9vw,120px)}
+.final p{margin-top:25px;color:#66616b;letter-spacing:.24em;font-size:10px}
+
+.modal{
+  position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:24px;background:rgba(0,0,0,.82);backdrop-filter:blur(12px)
+}
+.modal.show{display:grid}
+.modal-box{max-width:700px;width:100%;border:1px solid rgba(154,66,255,.4);background:#07060a;padding:28px;box-shadow:0 0 70px rgba(154,66,255,.16)}
+.modal-box h3{font-family:var(--display);font-size:40px;margin:0 0 10px}.modal-box p{color:#9d97a0;line-height:1.8;font-size:12px}.close{margin-top:18px;border:1px solid var(--red);background:transparent;color:#fff;padding:9px 12px;cursor:pointer;font-size:10px;letter-spacing:.14em}
+
+@media (max-width: 850px){
+  .status{display:none}
+  .nav{top:52px;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
+  .nav a{white-space:nowrap}
+  section{padding:120px 18px 70px}
+  .hero{padding-top:155px}
+  .hero::before{inset:18% 4%}.hero::after{width:105vw;height:105vw}
+  .intro-grid,.archive-grid,.terminal-grid,.runic{grid-template-columns:1fr}
+  .network-wrap{min-height:520px}
+  .node{width:100px}
+  .n1{left:17%}.n2{left:39%}.n3{left:54%}.n4{left:68%}.n5{left:85%}
+  .rune{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;scroll-behavior:auto!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">MIGUEL // JUNINHO — G.E.A.</div>
+  <div class="status">
+    <span>SYSTEM STATUS: ONLINE</span>
+    <span>ARCHIVE STATUS: 97%</span>
+    <span>NETWORK: ACTIVE</span>
+  </div>
+</div>
+
+<nav class="nav" aria-label="Seções">
+  <a href="#home">HOME</a><a href="#beginning">MIGUEL</a><a href="#beginning">JUNINHO</a>
+  <a href="#timeline">TIMELINE</a><a href="#northern">NORTHERN CODE</a><a href="#network">GLOBAL NETWORK</a><a href="#archive">ARCHIVE</a>
+</nav>
+
+<div class="side-runes" aria-hidden="true">
+  <div class="rune">ᚠ ᚢ ᚦ</div><div class="rune red">ᛉ ᛏ ᛗ</div>
+  <div class="rune">ᚱ ◌ ᛞ</div><div class="rune red">ᛃ ᚹ ᚺ</div>
+  <div class="rune">ᛟ ᛚ ᚾ</div><div class="rune red">ᛋ ᛒ ᛇ</div>
+</div>
+
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="kicker">CLASSIFICATION // FICTIONAL DIGITAL MYTHOLOGY</div>
+    <h1 class="glitch" data-text="MIGUEL / JUNINHO">MIGUEL <span class="slash">//</span> JUNINHO</h1>
+    <div class="hero-title">THE GLOBAL ESOTERIC ARCHIVE</div>
+    <p class="hero-copy">“O que começou como dois nomes tornou-se uma rede de símbolos, códigos e histórias que atravessou fronteiras.”</p>
+    <div class="disclaimer">FICÇÃO • LÓGICA INTERNA DO UNIVERSO NARRATIVO • NÃO É DOCUMENTAÇÃO FÁTICA</div>
+    <div class="scroll">SCROLL TO TRACE THE SIGNAL ↓</div>
+  </div>
+</section>
+
+<section id="beginning">
+  <div class="section-head">
+    <div class="eyebrow">01 // THE BEGINNING</div>
+    <h2>ANTES DA REDE,<br/>HAVIA DOIS NOMES.</h2>
+    <p class="lede">Este arquivo conta uma lenda digital fictícia. Miguel e Juninho são personagens construídos para uma narrativa em que símbolos, códigos e coincidências ganham significado dentro do próprio universo.</p>
+  </div>
+
+  <div class="intro-grid">
+    <article class="card">
+      <div class="profile-name">MIGUEL</div>
+      <div class="profile-tag">NODE // ORIGIN</div>
+      <p style="margin-top:18px">O primeiro sinal. Um nome associado aos fragmentos iniciais, aos registros incompletos e à obsessão por padrões que pareciam existir onde ninguém os procurava.</p>
+    </article>
+    <article class="card">
+      <div class="profile-name">JUNINHO</div>
+      <div class="profile-tag">NODE // CONTACT</div>
+      <p style="margin-top:18px">A segunda frequência. Quando os círculos se aproximam, referências antes isoladas começam a conversar como se fossem partes de um mesmo idioma.</p>
+    </article>
+  </div>
+
+  <div class="card" style="margin-top:22px">
+    <div class="quote">“Tudo começou pequeno. Depois se tornou impossível ignorar.”</div>
+  </div>
+</section>
+
+<section id="timeline">
+  <div class="section-head">
+    <div class="eyebrow">02 // CHRONOLOGY</div>
+    <h2>THE SIGNAL<br/>EXPANDS.</h2>
+    <p class="lede">As datas são deliberadamente ficcionais. Cada estágio abre uma camada adicional do mito.</p>
+  </div>
+
+  <div class="timeline">
+    <div class="event"><div class="date">200X — FIRST SIGNAL</div><h3>PRIMEIRO ENCONTRO</h3><p>Dois nomes aparecem próximos pela primeira vez. Nada parece extraordinário. O arquivo discorda.</p></div>
+    <div class="event"><div class="date">200X — THE SYMBOL</div><h3>O SÍMBOLO</h3><p>Um glifo recorrente surge em fragmentos diferentes. Dentro da narrativa, ele passa a representar memória e continuidade.</p></div>
+    <div class="event"><div class="date">200X — THE CODE</div><h3>O CÓDIGO</h3><p>Mensagens, números e palavras começam a compartilhar uma estética de terminal. O mistério se torna sistemático.</p></div>
+    <div class="event"><div class="date">200X — THE EXPANSION</div><h3>A EXPANSÃO</h3><p>O círculo inicial cresce. A história deixa de parecer local e passa a adquirir escala dentro do universo ficcional.</p></div>
+    <div class="event"><div class="date">200X — THE GLOBAL PHASE</div><h3>A FASE GLOBAL</h3><p>Novos nós aparecem. O arquivo passa a tratá-los como uma rede simbólica, não como uma organização real.</p></div>
+    <div class="event"><div class="date">200X — THE ARCHIVE</div><h3>O ARQUIVO</h3><p>Todos os fragmentos são reunidos. O objetivo deixa de ser encontrar a origem — passa a ser entender a conexão.</p></div>
+  </div>
+</section>
+
+<section id="network">
+  <div class="section-head">
+    <div class="eyebrow">03 // GLOBAL EXPANSION</div>
+    <h2>THE NETWORK<br/>BECAME GLOBAL.</h2>
+    <p class="lede">Dentro da mitologia, cada ponto é um “nó” narrativo. Não representam eventos reais, pessoas reais ou uma rede factual.</p>
+  </div>
+  <div class="network-wrap">
+    <div class="network-grid"></div>
+    <svg viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+      <defs><filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+      <g fill="none" stroke="url(#g)" stroke-width="1.7" opacity=".7" filter="url(#glow)">
+        <defs><linearGradient id="g"><stop stop-color="#9a42ff"/><stop offset="1" stop-color="#ff174c"/></linearGradient></defs>
+        <path d="M180 384 L370 228 L530 348 L680 192 L840 360"/>
+        <path d="M180 384 L530 348"/>
+        <path d="M370 228 L680 192"/>
+      </g>
+    </svg>
+    <div class="node n1"><b>NODE 01</b><span>ORIGIN</span></div>
+    <div class="node n2"><b>NODE 02</b><span>CONTACT</span></div>
+    <div class="node n3"><b>NODE 03</b><span>SYMBOL</span></div>
+    <div class="node n4"><b>NODE 04</b><span>NETWORK</span></div>
+    <div class="node n5"><b>NODE 05</b><span>EXPANSION</span></div>
+    <div class="network-caption">“O local tornou-se regional. O regional tornou-se global.”</div>
+  </div>
+</section>
+
+<section id="northern">
+  <div class="section-head">
+    <div class="eyebrow">04 // THE NORTHERN CODE</div>
+    <h2>AN OLD LANGUAGE<br/>IN A NEW MACHINE.</h2>
+    <p class="lede">No universo do arquivo, referências nórdicas tornam-se uma linguagem estética e simbólica. Elas representam ordem, memória, destino e transformação — como parte da mitologia fictícia, não como evidência de uma relação real com “globalismo”.</p>
+  </div>
+
+  <div class="runic">
+    <div class="ring">
+      <div class="ring-core">
+        <div class="ring-symbols">
+          <span class="s1">ᚠ</span><span class="s2">ᛉ</span><span class="s3">ᛟ</span><span class="s4">ᚱ</span>
+          <span class="s5">ᚦ</span><span class="s6">ᚺ</span><span class="s7">ᛞ</span><span class="s8">ᚹ</span>
+        </div>
+        <div class="core-text"><b>NORTH</b><small>MEMORY // FATE // CHANGE</small></div>
+      </div>
+    </div>
+    <div class="code-list">
+      <div class="code-item"><b>RUNES // LANGUAGE</b><p>Glifos estilizados funcionam como marcadores visuais de capítulos e “frequências” narrativas.</p></div>
+      <div class="code-item"><b>TREE // CONNECTION</b><p>A árvore simbólica representa continuidade: raízes no passado, ramificações no presente, expansão para o desconhecido.</p></div>
+      <div class="code-item"><b>FATE // LOOP</b><p>Ciclos e repetições reforçam a sensação de que cada descoberta também cria uma nova pergunta.</p></div>
+      <div class="code-item"><b>WAR // TRANSFORMATION</b><p>Conflito aqui funciona como metáfora estética para ruptura, mudança e reconfiguração do arquivo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="archive">
+  <div class="section-head">
+    <div class="eyebrow">05 // THE ARCHIVE</div>
+    <h2>EVERY TRACE<br/>LEAVES A FILE.</h2>
+    <p class="lede">Clique nos registros para desbloquear fragmentos. Tudo abaixo pertence à narrativa fictícia.</p>
+  </div>
+
+  <div class="archive-grid">
+    <div class="file" data-file="ARCHIVE_001" data-title="FIRST CONTACT" data-body="Fragmento restaurado: os primeiros registros associam Miguel e Juninho a uma sequência de sinais ainda sem interpretação definida. O documento termina antes da conclusão."><div class="file-top"><span>ARCHIVE_001</span><span>DECRYPTED</span></div><h3>FIRST CONTACT</h3><p>O primeiro encontro registrado no núcleo narrativo.</p><div class="bar"><span></span></div></div>
+    <div class="file" data-file="ARCHIVE_002" data-title="THE NORTHERN SYMBOL" data-body="Um círculo, oito glifos e uma nota: “não leia como prova; leia como linguagem”. O símbolo se torna a assinatura estética do arquivo."><div class="file-top"><span>ARCHIVE_002</span><span>DECRYPTED</span></div><h3>THE NORTHERN SYMBOL</h3><p>Um glifo que conecta memória e destino.</p><div class="bar"><span></span></div></div>
+    <div class="file" data-file="ARCHIVE_003" data-title="GLOBAL EXPANSION" data-body="Os nós se multiplicam. O arquivo passa a mapear uma expansão puramente narrativa: origem, contato, símbolo, rede, expansão."><div class="file-top"><span>ARCHIVE_003</span><span>DECRYPTED</span></div><h3>GLOBAL EXPANSION</h3><p>O mapa deixa de ser local e torna-se simbólico.</p><div class="bar"><span></span></div></div>
+    <div class="file" data-file="ARCHIVE_004" data-title="MIGUEL // JUNINHO" data-body="Dois nomes, duas funções narrativas. A história sugere que a própria tensão entre os dois cria o movimento do arquivo."><div class="file-top"><span>ARCHIVE_004</span><span>PARTIAL</span></div><h3>MIGUEL // JUNINHO</h3><p>O núcleo central da narrativa.</p><div class="bar"><span></span></div></div>
+    <div class="file" data-file="ARCHIVE_005" data-title="THE FINAL CONNECTION" data-body="Nenhuma conclusão definitiva. Apenas uma nova conexão. O arquivo insiste que o final de uma linha pode ser o início de outra."><div class="file-top"><span>ARCHIVE_005</span><span>PARTIAL</span></div><h3>THE FINAL CONNECTION</h3><p>Uma pista que não encerra a história.</p><div class="bar"><span></span></div></div>
+    <div class="file locked" data-file="ARCHIVE_006" data-title="REDACTED" data-body="███ ACCESS DENIED ███\nO conteúdo permanece bloqueado dentro da narrativa."><div class="file-top"><span>ARCHIVE_006</span><span>LOCKED</span></div><h3>REDACTED</h3><p>Arquivo parcialmente censurado.</p><div class="bar"><span></span></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <div class="eyebrow">06 // INTERFACE</div>
+    <h2>TRACE THE<br/>SIGNAL.</h2>
+    <p class="lede">Digite um comando para interagir com o arquivo narrativo.</p>
+  </div>
+  <div class="terminal">
+    <div class="term-head">
+      <div class="lights"><i></i><i></i><i></i></div>
+      <div>G.E.A. TERMINAL / SECURE CHANNEL</div><div>TTY-2000</div>
+    </div>
+    <div class="term-screen" id="screen">
+      <div class="term-dim">Global Esoteric Archive // fictional terminal</div>
+      <div class="term-dim">Type HELP for available commands.</div><br/>
+      <div><span class="prompt">root@gea:~$</span> INITIATE_ARCHIVE</div>
+      <div class="term-ok">[OK] narrative layer online</div>
+      <div class="term-ok">[OK] Miguel // Juninho nodes available</div>
+      <div class="term-dim">[NOTICE] All content is fictional within this interface.</div>
+    </div>
+    <form class="term-input" id="termForm">
+      <span>root@gea:~$</span><input id="termInput" autocomplete="off" spellcheck="false" placeholder="INITIATE_ARCHIVE" />
+    </form>
+  </div>
+</section>
+
+<section class="final">
+  <div>
+    <div class="eyebrow">END OF CURRENT RECORD</div>
+    <h2>MIGUEL // JUNINHO</h2>
+    <p>THE ARCHIVE NEVER ENDS.</p>
+  </div>
+</section>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <div class="eyebrow" id="modalFile">ARCHIVE_000</div>
+    <h3 id="modalTitle">FILE</h3>
+    <p id="modalBody">...</p>
+    <button class="close" id="closeModal">CLOSE // RETURN TO ARCHIVE</button>
+  </div>
+</div>
+
+<script>
+const modal=document.getElementById('modal');
+const modalFile=document.getElementById('modalFile');
+const modalTitle=document.getElementById('modalTitle');
+const modalBody=document.getElementById('modalBody');
+document.querySelectorAll('.file').forEach(file=>{
+  file.addEventListener('click',()=>{
+    modalFile.textContent=file.dataset.file;
+    modalTitle.textContent=file.dataset.title;
+    modalBody.textContent=file.dataset.body;
+    modal.classList.add('show');
+  });
+});
+document.getElementById('closeModal').addEventListener('click',()=>modal.classList.remove('show'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+
+const screen=document.getElementById('screen');
+const form=document.getElementById('termForm');
+const input=document.getElementById('termInput');
+const responses={
+  HELP:[
+    "AVAILABLE COMMANDS:",
+    "INITIATE_ARCHIVE  — inicializa a camada narrativa",
+    "ACCESS_MIGUEL     — abre o nó de origem",
+    "ACCESS_JUNINHO    — abre o nó de contato",
+    "LOAD_NORTHERN_CODE— carrega o código do norte",
+    "TRACE_GLOBAL_NETWORK — desenha a expansão",
+    "DECRYPT_SYMBOL    — revela um fragmento",
+    "CLEAR             — limpa o terminal"
+  ],
+  INITIATE_ARCHIVE:["[OK] archive layer initialized.","[OK] fictional narrative loaded.","[NOTICE] this is a work of fiction."],
+  ACCESS_MIGUEL:["NODE: MIGUEL","ROLE: ORIGIN","TRACE: FIRST SIGNAL","STATUS: ACTIVE"],
+  ACCESS_JUNINHO:["NODE: JUNINHO","ROLE: CONTACT","TRACE: SECOND FREQUENCY","STATUS: ACTIVE"],
+  LOAD_NORTHERN_CODE:["NORTHERN CODE LOADED","RUNES: 08","FUNCTION: MEMORY / FATE / CHANGE"],
+  TRACE_GLOBAL_NETWORK:["TRACE START","ORIGIN > CONTACT > SYMBOL > NETWORK > EXPANSION","GLOBAL PATH: SIMULATED","STATUS: COMPLETE"],
+  DECRYPT_SYMBOL:["SYMBOL DECRYPTED: ᛟ","MEANING WITHIN NARRATIVE: CONTINUITY","WARNING: interpretation is fictional"],
+  CLEAR:[]
+};
+function addLine(text,cls=""){
+  const d=document.createElement('div'); d.className=cls; d.textContent=text; screen.appendChild(d); screen.scrollTop=screen.scrollHeight;
+}
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const cmd=input.value.trim().toUpperCase();
+  if(!cmd)return;
+  addLine("root@gea:~$ "+cmd,"");
+  if(cmd==="CLEAR"){screen.innerHTML="";input.value="";return;}
+  if(responses[cmd]){
+    responses[cmd].forEach((r,i)=>setTimeout(()=>addLine(r,i===0?"term-ok":"term-dim"),i*90));
+  }else{
+    addLine("[ERR] COMMAND NOT FOUND — TYPE HELP","term-dim");
+  }
+  input.value="";
+});
+
+// Active section indicator
+const links=[...document.querySelectorAll('.nav a')];
+const sections=[...document.querySelectorAll('section[id]')];
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      links.forEach(l=>l.style.borderColor='rgba(154,66,255,.22)');
+      const a=document.querySelector('.nav a[href="#'+entry.target.id+'"]');
+      if(a)a.style.borderColor='rgba(255,23,76,.55)';
+    }
+  })
+},{threshold:.45});
+sections.forEach(s=>obs.observe(s));
+
+// Node interaction: adds subtle archive status
+document.querySelectorAll('.node').forEach((n,i)=>{
+  n.addEventListener('click',()=>{
+    document.querySelectorAll('.node').forEach(x=>x.classList.remove('active'));
+    n.classList.add('active');
+    const label=n.querySelector('span').textContent;
+    addLine("[NETWORK] NODE "+String(i+1).padStart(2,'0')+" :: "+label+" :: ACTIVE","term-ok");
+  });
+});
+
+// Occasional cinematic glitch without constant chaos
+setInterval(()=>{
+  const candidates=document.querySelectorAll('.glitch');
+  candidates.forEach(el=>{
+    el.style.transform="translateX("+((Math.random()*2-1)*1.2)+"px)";
+    setTimeout(()=>el.style.transform="",90);
+  });
+},4200);
+</script>
+</body>
+</html>
